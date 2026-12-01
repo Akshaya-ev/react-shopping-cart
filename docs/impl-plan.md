@@ -1,0 +1,93 @@
+Status: Approved by Akshaya-EV_epam, 2026-12-01
+
+# Phase 4 — Implementation Plan
+
+**Requirements:** [`requirements.md`](./requirements.md), including the approved Phase 1 addendum  
+**Architecture:** [`architecture.md`](./architecture.md), including the approved Phase 2 alignment  
+**Design review:** [`design-review.md`](./design-review.md), including the approved Phase 3 addendum  
+**Initial Phase 4 approval:** Approved by Akshaya-EV_epam on 2026-11-30.  
+**Plan alignment update:** Approved by Akshaya-EV_epam on 2026-11-30; DEC-01, ENV-01, and the dynamic `FLAT5` shortfall test scope are approved.
+
+## Plan rules
+
+- Task IDs provide traceability; related tasks can be implemented as approved work without requesting separate permission for each small edit.
+- Honor task dependencies and `Blocked by` decisions. The original plan approval left product and baseline decisions unresolved; the approved Phase 1 addendum and completed ENV-01 now resolve those prerequisites.
+- Start Phase 5 only after this plan has a named human approval and matching Phase 4 entry in `approvals.md`.
+- Do not begin the remaining promo source tasks until this Phase 4 plan alignment update is approved.
+- At the end of Phase 5, present the consolidated implementation diff and actual verification evidence for one human phase-level decision. Do not commit or push before explicit Phase 5 approval.
+
+## Phase 5 execution status
+
+- **DEC-01 — Complete:** All deferred product decisions were recorded in the approved Phase 1 requirements addendum.
+- **ENV-01 — Complete:** The Node/npm and clean-install baseline is established, and the latest test, coverage, typecheck, and lint results are recorded in [`baseline.md`](./baseline.md).
+- **PRICE-01, CART-01, UI-01, UI-02, UI-03 — Complete:** Approved pricing rules, reducer-based cart transitions, accessible promo controls, itemized totals, and final-total checkout/installments are implemented.
+- **TEST-01 — Complete:** Focused pricing, cart-state, and cart UI tests cover the approved acceptance scenarios.
+- **VERIFY-01 — Complete:** Automated checks, browser smoke verification, and the user's reported human UAT are recorded in [`verification.md`](./verification.md). Human UAT approval is recorded in [`approvals.md`](./approvals.md). The next workflow gate is explicit commit approval.
+
+## Tasks
+
+| ID        | Priority | Task                                                                                                                                                                                                                                                                                              | Dependencies                           | Blocked by                                                                                       | Affected files                                                                                                                                                        | Tests / evidence                                                                                                                                                                 | REQ / AC coverage                                                       |
+| --------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| DEC-01    | P0       | Resolve the deferred product decisions and update the requirements addendum if needed: `SAVE10`/`FREESHIP` eligibility, `FREESHIP` expiry, expiry timezone/date source, expiry and automatic-removal messages, installment divisor/format, and Subtotal precision for prices beyond two decimals. | None                                   | Complete; all decisions are in the approved requirements addendum.                               | `docs/requirements.md`, `docs/approvals.md`                                                                                                                           | Requirements review; no source tests.                                                                                                                                            | REQ-02, REQ-05, REQ-08; AC-02–AC-08                                     |
+| ENV-01    | P0       | Agree and establish a reproducible supported Node/npm and dependency-install baseline. Reconcile the lockfile only with explicit human approval; rerun and document baseline tests, coverage, type-check, and lint. Triage pre-existing failures without lowering thresholds or masking them.     | None                                   | Complete; Node 22.23.5/npm 10.9.9, lockfile, and baseline decisions are resolved and documented. | `.nvmrc`, `package.json`, `package-lock.json` only if approved, `docs/baseline.md`                                                                                    | `npm ci`; baseline Jest, coverage, type-check, and lint commands. Record exact outcomes.                                                                                         | Non-functional verification prerequisite for all REQ/AC                 |
+| PRICE-01  | P1       | Add typed promo definitions, normalization/validation, and pure subtotal/discount/shipping/total calculation using only approved rules and injected current date.                                                                                                                                 | DEC-01, ENV-01                         | None; all pricing rules and the test environment are approved.                                   | `src/contexts/cart-context/pricing.ts`, `src/models/index.ts`, `src/contexts/cart-context/__tests__/pricing.test.ts`                                                  | Focused tests for code matching, validation, expiry boundaries, eligibility and dynamic `FLAT5` shortfall, free-shipping cases, half-up rounding, discount cap, and total floor. | REQ-02, REQ-03, REQ-05, REQ-06; AC-02–AC-06, AC-08                      |
+| CART-01   | P1       | Introduce typed active-promo and feedback state, and centralize add/remove/quantity/apply/remove-code transitions so product updates, revalidation, and removal messages are atomic; derive pricing from resulting state.                                                                         | DEC-01, PRICE-01                       | None; messages and date semantics are approved.                                                  | `src/contexts/cart-context/CartContextProvider.tsx`, `src/contexts/cart-context/useCart.ts`, `src/contexts/cart-context/useCartProducts.ts`, cart-context tests       | Hook/context tests for replacement, invalid-code preservation, removal, cart mutations, and automatic revalidation.                                                              | REQ-02, REQ-04, REQ-07; AC-03–AC-05, AC-07                              |
+| UI-01     | P1       | Add the conditional promo input, Apply/Remove actions, accessible feedback, and empty-cart behavior to the cart.                                                                                                                                                                                  | CART-01                                | None; requirements and feedback copy are approved.                                               | `src/components/Cart/Cart.tsx`, `src/components/Cart/CartPromoCode.tsx` (or an equivalent small cart component), `src/components/Cart/style.ts`, cart component tests | React Testing Library coverage for visible/hidden input, normalization feedback, invalid and dynamic ineligible feedback, apply, replace, remove, and auto-removal message.      | REQ-01, REQ-02, REQ-04, REQ-07, REQ-08; AC-01, AC-03–AC-05, AC-07–AC-08 |
+| UI-02     | P1       | Render Subtotal, Discount with applied code, Shipping, and Total in a responsive cart layout; use the approved formatted values.                                                                                                                                                                  | PRICE-01, CART-01                      | None; subtotal precision and display rules are approved.                                         | `src/components/Cart/Cart.tsx`, `src/components/Cart/style.ts`, cart component tests                                                                                  | Component tests for breakdown values and responsive/accessibility assertions where the existing test setup permits.                                                              | REQ-05, REQ-06; AC-01, AC-02, AC-06–AC-08                               |
+| UI-03     | P1       | Use final Total in Checkout confirmation and installment hint, preserving the approved interaction and installment calculation rule.                                                                                                                                                              | UI-02, DEC-01                          | None; final-total and installment behavior are approved.                                         | `src/components/Cart/Cart.tsx`, cart component tests                                                                                                                  | Component tests that checkout and installment output use final Total and expected approved installment behavior.                                                                 | REQ-08; AC-08                                                           |
+| TEST-01   | P1       | Complete focused BDD-style cart integration tests and trace each acceptance scenario to an automated test.                                                                                                                                                                                        | PRICE-01, CART-01, UI-01, UI-02, UI-03 | Dependent implementation tasks and DEC-01.                                                       | Existing `src/contexts/cart-context/__tests__/` and `src/components/Cart/` test files                                                                                 | Focused Jest and React Testing Library suites; preserve unrelated snapshots unless intentional UI changes are reviewed.                                                          | REQ-01–REQ-08; AC-01–AC-08                                              |
+| VERIFY-01 | P1       | Run full verification, report coverage against the configured thresholds, and prepare manual UAT for all eight acceptance criteria.                                                                                                                                                               | TEST-01, ENV-01                        | None beyond dependent implementation tasks; manual browser UAT remains required.                 | `docs/verification.md`; no source changes unless separately approved                                                                                                  | `npm test -- --watchAll=false`, `npm test -- --coverage --watchAll=false`, `npm run typecheck`, `npm run lint`, and human-run browser UAT.                                       | REQ-01–REQ-08; AC-01–AC-08                                              |
+
+## Dependency order
+
+```text
+DEC-01 ──┬──> PRICE-01 ──> CART-01 ──┬──> UI-01 ──┐
+         │                           └──> UI-02 ──┼──> UI-03 ──┐
+ENV-01 ──┴───────────────────────────────────────┘            │
+                         UI-01 + UI-02 + UI-03 ──> TEST-01 ──> VERIFY-01
+```
+
+`ENV-01` is also a prerequisite for relying on automated checks and commit hooks. `DEC-01` must be completed before any task that depends on a deferred product rule. A task remains blocked until its listed decisions and dependencies are resolved.
+
+## Traceability
+
+| Acceptance criterion | Planned tasks                                |
+| -------------------- | -------------------------------------------- |
+| AC-01                | UI-01, UI-02, TEST-01, VERIFY-01             |
+| AC-02                | PRICE-01, UI-02, TEST-01, VERIFY-01          |
+| AC-03                | PRICE-01, CART-01, UI-01, TEST-01, VERIFY-01 |
+| AC-04                | DEC-01, PRICE-01, UI-01, TEST-01, VERIFY-01  |
+| AC-05                | CART-01, UI-01, TEST-01, VERIFY-01           |
+| AC-06                | PRICE-01, UI-02, TEST-01, VERIFY-01          |
+| AC-07                | CART-01, UI-01, TEST-01, VERIFY-01           |
+| AC-08                | UI-02, UI-03, TEST-01, VERIFY-01             |
+
+| Requirement | Planned tasks                                        |
+| ----------- | ---------------------------------------------------- |
+| REQ-01      | UI-01, TEST-01, VERIFY-01                            |
+| REQ-02      | DEC-01, PRICE-01, CART-01, UI-01, TEST-01, VERIFY-01 |
+| REQ-03      | PRICE-01, TEST-01, VERIFY-01                         |
+| REQ-04      | CART-01, UI-01, TEST-01, VERIFY-01                   |
+| REQ-05      | PRICE-01, UI-02, TEST-01, VERIFY-01                  |
+| REQ-06      | PRICE-01, UI-02, TEST-01, VERIFY-01                  |
+| REQ-07      | CART-01, UI-01, TEST-01, VERIFY-01                   |
+| REQ-08      | UI-01, UI-03, TEST-01, VERIFY-01                     |
+
+## Phase 4 validation checklist
+
+- [x] Every task has an ID, priority, dependency information, blocked-by details, affected files, tests/evidence, and REQ/AC traceability.
+- [x] Every approved acceptance criterion and requirement maps to at least one task.
+- [x] The original plan recorded deferred business decisions and baseline/toolchain risks as explicit blockers; the completed Phase 5 items below resolve them without changing thresholds or inventing rules.
+- [x] One consolidated human review and approval is recorded in [`approvals.md`](./approvals.md).
+
+## Phase 4 plan alignment validation
+
+- [x] DEC-01 decisions and ENV-01 baseline completion are traceable to approved artifacts and test evidence.
+- [x] Remaining task blockers reflect only approved rules and actual dependencies.
+- [x] Human review of this plan alignment update; approval recorded in [`approvals.md`](./approvals.md).
+
+## Phase 4 dynamic `FLAT5` feedback alignment validation
+
+- [x] The approved dynamic shortfall behavior is traced to PRICE-01 and UI-01 tests.
+- [x] No task dependencies or REQ/AC traceability changed.
+- [x] Human review of this plan clarification; approval recorded in [`approvals.md`](./approvals.md).

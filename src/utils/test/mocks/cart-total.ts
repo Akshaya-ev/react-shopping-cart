@@ -1,9 +1,12 @@
-import { ICartTotal } from 'models';
+import { ICartPricing } from 'models';
 
-const mockTotal: ICartTotal = {
+const mockTotal: ICartPricing = {
+  subtotal: 10.9,
+  discount: 0,
+  shipping: 0,
+  total: 10.9,
   productQuantity: 1,
   installments: 1,
-  totalPrice: 10.9,
   currencyId: 'USD',
   currencyFormat: '$',
 };

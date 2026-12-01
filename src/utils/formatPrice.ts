@@ -1,9 +1,13 @@
+import roundMoneyHalfUp from './roundMoney';
+
 const formatPrice = (price: number, currencyId: string): string => {
+  const roundedPrice = roundMoneyHalfUp(price).toFixed(2);
+
   switch (currencyId) {
     case 'BRL':
-      return price.toFixed(2).replace('.', ',');
+      return roundedPrice.replace('.', ',');
     default:
-      return price.toFixed(2);
+      return roundedPrice;
   }
 };
 

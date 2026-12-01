@@ -92,7 +92,9 @@ export const CartQuantity = styled.div`
 
 export const CartContent = styled.div`
   height: 100%;
-  overflow-y: scroll;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
 
   /* MAC scrollbar para desktop*/
   @media screen and (min-width: 640px) {
@@ -114,6 +116,7 @@ export const CartContentHeader = styled.div`
   box-sizing: border-box;
   text-align: center;
   padding: 45px 0;
+  flex: 0 0 auto;
 `;
 
 export const HeaderTitle = styled.span`
@@ -147,6 +150,67 @@ export const SubPriceInstallment = styled.p`
   margin: 0;
 `;
 
+export const PromoCodeForm = styled.form`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+`;
+
+export const PromoCodeLabel = styled.label`
+  grid-column: 1 / -1;
+  color: #ececec;
+`;
+
+export const PromoCodeInput = styled.input`
+  min-width: 0;
+  padding: 8px;
+`;
+
+export const ApplyPromoButton = styled.button`
+  padding: 8px 14px;
+  cursor: pointer;
+`;
+
+export const PromoFeedback = styled.p`
+  margin: 4px 0 8px;
+  color: #ececec;
+`;
+
+export const RemovePromoButton = styled.button`
+  margin-bottom: 8px;
+  padding: 6px 0;
+  color: #ececec;
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+`;
+
+export const PricingBreakdown = styled.div`
+  display: grid;
+  gap: 6px;
+  color: #ececec;
+`;
+
+export const PricingRow = styled.div`
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+`;
+
+export const TotalRow = styled(PricingRow)`
+  color: ${({ theme }) => theme.colors.secondary};
+  font-weight: bold;
+`;
+
+export const InstallmentHint = styled.p`
+  margin: 0;
+  color: #9c9b9b;
+  text-align: right;
+`;
+
 export const CheckoutButton = styled.button`
   width: 100%;
   border: 0;
@@ -172,11 +236,10 @@ export const CheckoutButton = styled.button`
 
 export const CartFooter = styled.div`
   box-sizing: border-box;
-  padding: 5%;
-  position: absolute;
-  bottom: 0;
+  padding: 16px 5%;
+  position: relative;
+  flex: 0 0 auto;
   width: 100%;
-  height: 200px;
   z-index: 2;
   background-color: ${({ theme }) => theme.colors.primary};
 

@@ -50,6 +50,14 @@ npm run test
 
 ```
 
+## AI SDLC workflow
+
+The repository's AI SDLC setup is under `.github/`: project and scoped instructions, phase prompts, role-specific agents, pricing/testing skills, and Copilot hooks. The workflow and human decision log are documented in [`docs/approvals.md`](./docs/approvals.md); the Phase 0 baseline is recorded in [`docs/baseline.md`](./docs/baseline.md).
+
+Human approval is required once at each phase gate. Review the phase artifact and consolidated validation evidence before recording a named approval; do not request approval for every finding or small edit. Do not edit `src/` until a human has approved `docs/impl-plan.md` and logged the Phase 4 approval. At the end of Phase 5, present the consolidated implementation diff and test results for human acceptance before committing; commits run the staged-secret check, type-check, lint, and Jest suite.
+
+Open the repository as a trusted workspace and select the Copilot harness to use repository hooks. The `.prompt.md` phase prompts follow the VS Code Local-harness format; check the current VS Code prompt-file support for your installed version. Skills and custom agents are available through the VS Code Agent Customizations experience. Hooks and instructions assist the workflow but do not replace human review, Git permissions, or server-side validation.
+
 ### Copyright and license
 
 The MIT License (MIT). Please see License File for more information.

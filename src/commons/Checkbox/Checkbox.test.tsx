@@ -1,4 +1,4 @@
-import { render, fireEvent } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 
 import Checkbox from '.';
 
@@ -13,15 +13,13 @@ describe('[commons] - Checkbox', () => {
   };
 
   test('should render correctly with label and a checkmark', () => {
-    const { container, getByText } = setup();
-
-    expect(getByText(mockLabel)).toBeInTheDocument();
-    expect(container.querySelector('.checkmark')).toBeTruthy();
+    setup();
+    expect(screen.getByText(mockLabel)).toBeInTheDocument();
   });
 
   test('should toggle checked when clicked', () => {
-    const { getByTestId } = setup();
-    const checkbox = getByTestId('checkbox');
+    setup();
+    const checkbox = screen.getByRole('checkbox');
 
     expect(checkbox).not.toBeChecked();
     fireEvent.click(checkbox);

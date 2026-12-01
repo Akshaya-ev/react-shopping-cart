@@ -2,8 +2,9 @@ import styled from 'styled-components/macro';
 
 export const Container = styled.div`
   position: relative;
-  min-height: 280px;
-  padding-bottom: 200px;
+  flex: 1 1 auto;
+  min-height: 120px;
+  overflow-y: auto;
 `;
 
 export const CartProductsEmpty = styled.p`
