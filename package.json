@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": "14.17.3"
+    "node": "22.x"
   },
   "dependencies": {
     "@testing-library/jest-dom": "^5.16.2",
@@ -11,8 +11,8 @@
     "@testing-library/user-event": "^13.5.0",
     "@types/jest": "^27.4.1",
     "@types/node": "^16.11.25",
-    "@types/react": "^17.0.43",
-    "@types/react-dom": "^17.0.14",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
     "axios": "^0.26.0",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
@@ -29,6 +29,7 @@
     "deploy": "firebase deploy",
     "eject": "react-scripts eject",
     "lint": "eslint ./src",
+    "typecheck": "tsc --noEmit",
     "format": "prettier --write \"**/*.+(ts|tsx|js|json|css)\""
   },
   "jest": {
@@ -49,7 +50,7 @@
   "husky": {
     "hooks": {
       "commit-msg": "commitlint -E HUSKY_GIT_PARAMS",
-      "pre-commit": "lint-staged"
+      "pre-commit": "lint-staged && node .github/hooks/scripts/check-staged-secrets.cjs && npm run typecheck && npm run lint && npm test -- --watchAll=false"
     }
   },
   "lint-staged": {

@@ -1,0 +1,9 @@
+---
+name: phase-8-pr
+agent: pr-author
+description: Draft a truthful PR and changelog entry for human approval.
+---
+
+Draft the PR body with Summary, Changes Made, Test Evidence, Known Limitations, and Reviewer Checklist, plus the corresponding `CHANGELOG.md` entry. Base claims only on approved artifacts and actual test output.
+
+Include that pricing is client-side only and totals must be revalidated server-side later when applicable. Present the draft for human review; do not push, create a PR, or merge without explicit authorization.

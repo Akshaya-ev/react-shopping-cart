@@ -5,6 +5,7 @@ import { ProductsProvider } from '..';
 import useProducts from '../useProducts';
 
 import { mockProducts } from 'utils/test/mocks';
+import { getProducts } from 'services/products';
 
 const wrapper = ({ children }: { children: ReactNode }) => (
   <ProductsProvider>{children}</ProductsProvider>
@@ -80,6 +81,17 @@ describe('[contexts] - products-context', () => {
             title: 'Black Tule Oversized',
           },
         ]);
+      });
+
+      test('should return all products when no filters are selected', async () => {
+        setupMockUseContext({ initialProducts: mockProducts });
+
+        const { result } = renderHook(() => useProducts(), { wrapper });
+        const fetchedProducts = await getProducts();
+
+        await result.current.filterProducts([]);
+
+        expect(products).toEqual(fetchedProducts);
       });
     });
   });

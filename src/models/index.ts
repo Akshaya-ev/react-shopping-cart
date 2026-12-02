@@ -16,10 +16,13 @@ export interface ICartProduct extends IProduct {
   quantity: number;
 }
 
-export interface ICartTotal {
+export interface ICartPricing {
+  subtotal: number;
+  discount: number;
+  shipping: number;
+  total: number;
   productQuantity: number;
   installments: number;
-  totalPrice: number;
   currencyId: string;
   currencyFormat: string;
 }

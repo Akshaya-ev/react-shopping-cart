@@ -3,7 +3,15 @@ import useCartProducts from './useCartProducts';
 import useCartTotal from './useCartTotal';
 
 const useCart = () => {
-  const { isOpen, setIsOpen } = useCartContext();
+  const {
+    isOpen,
+    openCart,
+    closeCart,
+    activePromoCode,
+    promoFeedback,
+    applyPromoCode,
+    removePromoCode,
+  } = useCartContext();
   const {
     products,
     addProduct,
@@ -11,10 +19,7 @@ const useCart = () => {
     increaseProductQuantity,
     decreaseProductQuantity,
   } = useCartProducts();
-  const { total, updateCartTotal } = useCartTotal();
-
-  const openCart = () => setIsOpen(true);
-  const closeCart = () => setIsOpen(false);
+  const pricing = useCartTotal();
 
   return {
     isOpen,
@@ -25,8 +30,11 @@ const useCart = () => {
     removeProduct,
     increaseProductQuantity,
     decreaseProductQuantity,
-    total,
-    updateCartTotal,
+    activePromoCode,
+    promoFeedback,
+    applyPromoCode,
+    removePromoCode,
+    pricing,
   };
 };
 

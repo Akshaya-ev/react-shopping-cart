@@ -1,4 +1,5 @@
 import { renderWithThemeProvider } from 'utils/test/test-utils';
+import { screen } from '@testing-library/react';
 import { mockCartProducts } from 'utils/test/mocks';
 
 import { CartProvider } from 'contexts/cart-context';
@@ -19,7 +20,9 @@ describe('[components] - CartProducts', () => {
   });
 
   test('should render call to action text when cart is empty', () => {
-    const { getByText } = setup({ products: [] });
-    expect(getByText(/Add some products in the cart/i)).toBeTruthy();
+    setup({ products: [] });
+    expect(
+      screen.getByText(/Add some products in the cart/i)
+    ).toBeInTheDocument();
   });
 });
