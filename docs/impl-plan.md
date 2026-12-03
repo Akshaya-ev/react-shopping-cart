@@ -91,3 +91,19 @@ ENV-01 ──┴─────────────────────�
 - [x] The approved dynamic shortfall behavior is traced to PRICE-01 and UI-01 tests.
 - [x] No task dependencies or REQ/AC traceability changed.
 - [x] Human review of this plan clarification; approval recorded in [`approvals.md`](./approvals.md).
+
+## Supplemental Phase 4 plan — local Git MCP validation
+
+**Status: Approved by Akshaya-EV_epam, 2026-12-03**
+
+**Scope:** Prepare a small, local-Git-only change that can be reviewed in a PR and then verified in VS Code. This does not add GitHub MCP access and does not use a PAT. The existing `.env` remains ignored and is not part of this work.
+
+| ID     | Task                                                                                                                                                                         | Affected files                  | Acceptance evidence                                                                                                                                                      |
+| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| MCP-01 | Make the workspace `.mcp.json` repository-scoped and portable rather than tied to one developer's absolute Windows path. Preserve the explicit read-only Git tool allowlist. | `.mcp.json`                     | Valid configuration; server starts for this workspace; only the approved read-only Git tools are available.                                                              |
+| MCP-02 | Document the runtime prerequisite and a short VS Code smoke-test procedure, distinguishing config/JSON validation from a successful MCP tool call.                           | `docs/mcp-setup.md`             | Instructions identify how to verify `git_status` and a diff tool, and explain that success requires an actual call through the VS Code MCP host.                         |
+| MCP-03 | Verify the configuration and run the real MCP smoke test when the required runtime is available; confirm no PAT or other secret is included in tracked changes.              | No additional files anticipated | JSON validation and a successful VS Code MCP tool call are reported separately; `git check-ignore .env` confirms the local environment file stays untracked and ignored. |
+
+**Constraints and open validation prerequisite:** Do not expose Git write tools or add credentials. The current environment previously lacked `uvx`; if it remains unavailable, install/enable the server runtime before claiming the MCP tool call was verified. A JSON parse alone is not evidence that MCP works.
+
+**PR contents:** `.mcp.json` and `docs/mcp-setup.md` only, unless a blocker requires the plan to be revisited. Do not include `.env`. No commit, push, or PR publication until the plan is approved and implementation/verification evidence is presented at the applicable human gates.
