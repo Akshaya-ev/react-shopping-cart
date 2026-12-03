@@ -20,6 +20,7 @@
 - Record each human decision in `docs/approvals.md`. Never mark a document approved or record a human approval on the user's behalf.
 - Phase 5 source edits are blocked until `docs/impl-plan.md` is explicitly approved by a named human reviewer and recorded in the approval log. Once Phase 4 is approved, proceed within the approved plan without per-edit permission prompts.
 - At the end of Phase 5, show the consolidated implementation diff and test results, then stop for the human's phase-level decision before Phase 6 or any commit. Never commit or push without explicit human approval.
+- Treat Phase 8 PR publication and Phase 9 merge as separate gates. Phase 9 must assess live PR reviews, checks, permissions, mergeability, and unresolved blockers; missing evidence is not a pass. Never merge, bypass branch protection, or claim a merge without explicit human authorization for the exact PR and verification of the resulting merged state.
 - Hooks and instructions are workflow safeguards, not a substitute for human review or repository permissions.
 
 ## Reporting

@@ -29,3 +29,4 @@ No phase is approved until a human reviewer records the decision here. Do not fi
 - Phase 5 requires an approved `docs/impl-plan.md` and a matching Phase 4 entry above.
 - Review the consolidated implementation-phase diff and test evidence at the Phase 5 gate. Do not request separate human approvals for every file, finding, or small action. Commit only after explicit Phase 5 approval; keep commits traceable to approved plan task IDs.
 - Human approval is a workflow gate, not a security guarantee. Repository permissions and normal Git review remain necessary.
+- Phase 9 is separate from Phase 8: review the live merge-readiness report and required checks/reviews, then record the human's explicit merge authorization for the identified PR. Do not infer merge approval from PR creation, a clean mergeable state, or an agent recommendation; verify the merged state and merge commit before recording completion.
