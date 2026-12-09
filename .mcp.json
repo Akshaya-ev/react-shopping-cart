@@ -14,6 +14,24 @@
         "git_branch",
         "git_remote"
       ]
+    },
+    "github-pr": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["scripts\\github-mcp-launcher.cjs", "pr"],
+      "tools": [
+        "create_pull_request",
+        "list_pull_requests",
+        "pull_request_read",
+        "update_pull_request",
+        "merge_pull_request"
+      ]
+    },
+    "github-actions": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["scripts\\github-mcp-launcher.cjs", "actions"],
+      "tools": ["actions_get", "actions_list", "get_job_logs"]
     }
   }
 }
