@@ -1,8 +1,9 @@
 ---
 name: phase-2-architecture
-agent: architect
 description: Propose a codebase-grounded architecture for approved requirements.
 ---
+
+# Phase 2 — Architecture
 
 Read the approved requirements and inspect the current cart context, total calculation, formatter, and relevant UI. Propose components, responsibilities, Mermaid diagram, data flow, and technology choices in `docs/architecture.md`.
 

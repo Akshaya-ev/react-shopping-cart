@@ -52,13 +52,13 @@ npm run test
 
 ## AI SDLC workflow
 
-The repository's AI SDLC setup is under `.github/`: project and scoped instructions, phase prompts, role-specific agents, pricing/testing skills, and Copilot hooks. The workflow and human decision log are documented in [`docs/approvals.md`](./docs/approvals.md); the Phase 0 baseline is recorded in [`docs/baseline.md`](./docs/baseline.md).
+The repository's AI SDLC setup is under `.github/`: project and scoped instructions, phase-specific skills, role-specific agents, pricing/testing skills, and Copilot hooks. The workflow and human decision log are documented in [`docs/approvals.md`](./docs/approvals.md); the Phase 0 baseline is recorded in [`docs/baseline.md`](./docs/baseline.md).
 
 Human approval is required once at each phase gate. Review the phase artifact and consolidated validation evidence before recording a named approval; do not request approval for every finding or small edit. Do not edit `src/` until a human has approved `docs/impl-plan.md` and logged the Phase 4 approval. At the end of Phase 5, present the consolidated implementation diff and test results for human acceptance before committing; commits run the staged-secret check, type-check, lint, and Jest suite.
 
 The lifecycle continues after PR publication: Phase 8 prepares and publishes the PR only with explicit authorization; Phase 9 uses the `merge-agent` for a read-only readiness assessment and a `docs/merge-readiness.md` report. The human must explicitly authorize merging the identified PR after required reviews and checks are verified. If evidence, permissions, or the GitHub merge capability is missing, the workflow stops rather than assuming approval or bypassing repository protections.
 
-Open the repository as a trusted workspace and select the Copilot harness to use repository hooks. The `.prompt.md` phase prompts follow the VS Code Local-harness format; check the current VS Code prompt-file support for your installed version. Skills and custom agents are available through the VS Code Agent Customizations experience. Hooks and instructions assist the workflow but do not replace human review, Git permissions, or server-side validation.
+Open the repository as a trusted workspace and select the Copilot harness to use repository hooks. Phase-specific skills and custom agents are available through the VS Code Agent Customizations experience. Invoke the skill for the phase you are performing; skills and hooks assist the workflow but do not replace human review, Git permissions, or server-side validation.
 
 ### Copyright and license
 

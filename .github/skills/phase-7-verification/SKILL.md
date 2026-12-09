@@ -1,8 +1,9 @@
 ---
 name: phase-7-verification
-agent: test-engineer
 description: Run the approved verification suite and prepare manual UAT.
 ---
+
+# Phase 7 — Verification and UAT
 
 Use the approved requirements to run relevant unit, component, and integration tests. Produce `docs/verification.md` with AC-to-test traceability, exact test commands/output, coverage results, and manual UAT steps for AC-01 through AC-08.
 

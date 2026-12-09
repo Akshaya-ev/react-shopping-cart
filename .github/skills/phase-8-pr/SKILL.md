@@ -1,8 +1,9 @@
 ---
 name: phase-8-pr
-agent: pr-author
 description: Draft a truthful PR and changelog entry for human approval.
 ---
+
+# Phase 8 — Pull Request
 
 Draft the PR body with Summary, Changes Made, Test Evidence, Known Limitations, and Reviewer Checklist, plus the corresponding `CHANGELOG.md` entry. Base claims only on approved artifacts and actual test output.
 

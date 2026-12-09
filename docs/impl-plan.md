@@ -107,3 +107,17 @@ ENV-01 ──┴─────────────────────�
 **Constraints and open validation prerequisite:** Do not expose Git write tools or add credentials. The current environment previously lacked `uvx`; if it remains unavailable, install/enable the server runtime before claiming the MCP tool call was verified. A JSON parse alone is not evidence that MCP works.
 
 **PR contents:** `.mcp.json` and `docs/mcp-setup.md` only, unless a blocker requires the plan to be revisited. Do not include `.env`. No commit, push, or PR publication until the plan is approved and implementation/verification evidence is presented at the applicable human gates.
+
+## Supplemental Phase 4 plan — migrate phase prompts to skills
+
+**Status: Approved by Akshaya-EV_epam, 2026-12-09**
+
+**Goal:** Replace the ten phase prompt files with equivalent project skills, preserving their workflow instructions and human approval gates. Keep role agents and existing general-purpose skills intact; do not change product requirements or application code.
+
+| ID       | Priority | Task                                                                                                                                                              | Dependencies | Affected files                                                                          | Validation evidence                                                                                                      |
+| -------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| SKILL-01 | P1       | Create phase-specific `SKILL.md` files for Phases 0–9 by moving the corresponding prompt's instructions into the skill body and adapting only required metadata.  | None         | `.github/skills/phase-0-setup/SKILL.md` through `.github/skills/phase-9-merge/SKILL.md` | Each skill retains the source phase's role, inputs, artifact, required validation, human gate, and stop conditions.      |
+| SKILL-02 | P1       | Remove the obsolete prompt files and update repository documentation/setup instructions to describe skills instead of prompts.                                    | SKILL-01     | `.github/prompts/phase-*.prompt.md` (delete); `README.md`; Phase 0 setup skill          | No active README/workflow references to runtime prompt files; the plan retains deleted paths for migration traceability. |
+| SKILL-03 | P1       | Verify the migration is documentation-only, all ten phases have valid skill metadata and source coverage, and existing approval/agent instructions remain intact. | SKILL-01,02  | No additional files anticipated                                                         | Enumerated source-to-skill coverage; front-matter/name checks; scoped diff and repository search; no app tests required. |
+
+**Constraints:** Do not change agent responsibilities, approval policy, or product rules. Do not delete the existing `pricing-rules` or `bdd-testing` skills. Preserve Phase 8 publication and Phase 9 merge as separate human approval gates. No commit, push, or PR publication before the applicable Phase 5, Phase 6, and Phase 8 decisions.

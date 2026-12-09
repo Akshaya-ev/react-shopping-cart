@@ -1,8 +1,9 @@
 ---
 name: phase-9-merge
-agent: orchestration
 description: Assess pull-request readiness and coordinate the final human-gated merge phase.
 ---
+
+# Phase 9 — Merge Readiness and Merge
 
 Run Phase 9 only for an identified pull request after Phase 8 has published it. Read the current approved artifacts and approval log, then delegate a bounded, read-only merge-readiness assessment to `merge-agent`.
 
