@@ -1,8 +1,9 @@
 ---
 name: phase-3-design-review
-agent: design-reviewer
 description: Review the architecture and present findings for one phase-level human decision.
 ---
+
+# Phase 3 — Design Review
 
 Review the approved requirements and draft architecture as a read-only senior reviewer. Examine pricing/rounding, revalidation when cart contents change, 100% or oversized discounts, state synchronization, empty-cart behavior, and snapshot regressions.
 

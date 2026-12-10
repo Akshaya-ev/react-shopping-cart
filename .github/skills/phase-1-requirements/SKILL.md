@@ -1,8 +1,9 @@
 ---
 name: phase-1-requirements
-agent: requirements-analyst
 description: Clarify and document the product requirements.
 ---
+
+# Phase 1 — Requirements
 
 Read the user-provided product story and relevant repository context. Ask batched questions for all unresolved business decisions, including promo names/values, flat shipping fee, free-shipping threshold, and expiry. Wait for the user's answers before drafting final requirements.
 

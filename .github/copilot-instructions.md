@@ -21,6 +21,7 @@
 - Phase 5 source edits are blocked until `docs/impl-plan.md` is explicitly approved by a named human reviewer and recorded in the approval log. Once Phase 4 is approved, proceed within the approved plan without per-edit permission prompts.
 - At the end of Phase 5, show the consolidated implementation diff and test results, then stop for the human's phase-level decision before Phase 6 or any commit. Never commit or push without explicit human approval.
 - Treat Phase 8 PR publication and Phase 9 merge as separate gates. Phase 9 must assess live PR reviews, checks, permissions, mergeability, and unresolved blockers; missing evidence is not a pass. Never merge, bypass branch protection, or claim a merge without explicit human authorization for the exact PR and verification of the resulting merged state.
+- Use the local GitHub MCP launcher and the ignored project `.env` only for the `GITHUB_PERSONAL_ACCESS_TOKEN` value. Never manually inspect or print the token, commit it, or pass it in command-line arguments. The launcher may read it from `.env` and pass it only through the Docker process environment. Show and obtain explicit human authorization for exact PR details before publication and again for the exact PR and merge method before merging. Do not enable auto-merge or treat tool consent as a substitute for workflow approval.
 - Hooks and instructions are workflow safeguards, not a substitute for human review or repository permissions.
 
 ## Reporting

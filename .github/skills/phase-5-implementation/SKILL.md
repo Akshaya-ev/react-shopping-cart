@@ -1,8 +1,9 @@
 ---
 name: phase-5-implementation
-agent: implementer
 description: Implement approved plan work test-first with a consolidated human phase gate.
 ---
+
+# Phase 5 — Implementation
 
 Implement the user-authorized work from the human-approved `docs/impl-plan.md`. Respect dependencies, blocked-by decisions, and REQ/AC scope. Complete related approved work without stopping for a separate approval after each small edit. Write focused failing BDD tests before the corresponding implementation.
 
